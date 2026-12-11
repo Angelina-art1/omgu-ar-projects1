@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1200" viewBox="0 0 2400 1200">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#6c9fbd"/><stop offset=".62" stop-color="#dce8e7"/><stop offset=".63" stop-color="#b5a28a"/><stop offset="1" stop-color="#534b47"/></linearGradient>
+<linearGradient id="wall" x2="0" y2="1"><stop stop-color="#ead9bd"/><stop offset="1" stop-color="#b58d69"/></linearGradient></defs>
+<rect width="2400" height="1200" fill="url(#sky)"/>
+<circle cx="1850" cy="210" r="95" fill="#fff1c8" opacity=".8"/>
+<path d="M0 690 Q300 640 600 690 T1200 680 T1800 690 T2400 670 V1200 H0Z" fill="#4d6251"/>
+<path d="M250 790 V490 H2150 V790Z" fill="url(#wall)" stroke="#6b5548" stroke-width="18"/>
+<path d="M180 510 L1200 260 L2220 510Z" fill="#a33a32" stroke="#63302e" stroke-width="18"/>
+<path d="M1080 260 V155 H1320 V260" fill="#a33a32" stroke="#63302e" stroke-width="14"/>
+<g fill="#4d6571" stroke="#f4e7d4" stroke-width="18">
+<rect x="390" y="565" width="170" height="220"/><rect x="700" y="565" width="170" height="220"/>
+<rect x="1030" y="565" width="170" height="220"/><rect x="1360" y="565" width="170" height="220"/>
+<rect x="1670" y="565" width="170" height="220"/>
+</g>
+<path d="M0 900 Q600 820 1200 900 T2400 900 V1200 H0Z" fill="#776c5d"/>
+<path d="M0 1010 Q600 930 1200 1010 T2400 1010" fill="none" stroke="#bcae98" stroke-width="20"/>
+<g fill="#253b2d"><circle cx="150" cy="650" r="120"/><circle cx="2250" cy="650" r="150"/></g>
+<g fill="#fff" opacity=".9" font-family="Arial" text-anchor="middle"><text x="1200" y="1080" font-size="54">ВИРТУАЛЬНАЯ ПАНОРАМА · ОМГУ</text></g>
+</svg>

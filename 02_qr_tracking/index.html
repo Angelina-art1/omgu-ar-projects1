@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ОмГУ — QR AR</title><style>
+*{box-sizing:border-box}body{margin:0;background:#151515;color:#fff;font:16px Arial;text-align:center}
+header{background:#a91f2c;padding:18px}h1{font-size:21px;margin:0}#wrap{position:relative;width:min(100vw,720px);margin:15px auto}
+video{width:100%;display:block}#overlay{position:absolute;inset:0;pointer-events:none}
+#card{display:none;position:absolute;left:5%;right:5%;bottom:5%;padding:14px;border:2px solid #ef8b45;border-radius:14px;background:#a91f2ceF;color:white}
+button{padding:13px 20px;border:0;border-radius:10px;background:#ef6b32;color:white;font-weight:bold}
+small{display:block;padding:12px;color:#ddd}
+</style></head><body><header><h1>ОМГУ им. Ф. М. ДОСТОЕВСКОГО</h1><p>AR-проект №2 · QR-распознавание</p></header>
+<p>Наведите камеру на QR-код ОмГУ из папки assets.</p>
+<div id="wrap"><video id="video" playsinline></video><canvas id="overlay"></canvas><div id="card"><b>Добро пожаловать в ОмГУ!</b><br>Откройте сайт университета: omsu.ru</div></div>
+<button id="start">Сканировать QR-код</button><small id="status">Нужен HTTPS или localhost и разрешение на камеру.</small>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+const v=document.querySelector('#video'), c=document.querySelector('#overlay'),ctx=c.getContext('2d'),card=document.querySelector('#card'),status=document.querySelector('#status');let active=false;
+document.querySelector('#start').onclick=async()=>{try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});v.srcObject=s;await v.play();active=true;status.textContent='Камера включена. Ищем QR-код…';scan();}catch(e){status.textContent='Ошибка камеры: '+e.message}};
+function scan(){if(!active)return;if(v.readyState>=2){c.width=v.videoWidth;c.height=v.videoHeight;const image=ctx.getImageData(0,0,c.width,c.height);const code=jsQR(image.data,image.width,image.height,{inversionAttempts:'attemptBoth'});ctx.clearRect(0,0,c.width,c.height);
+if(code){const p=code.location;ctx.strokeStyle='#ff9b54';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(p.topLeftCorner.x,p.topLeftCorner.y);ctx.lineTo(p.topRightCorner.x,p.topRightCorner.y);ctx.lineTo(p.bottomRightCorner.x,p.bottomRightCorner.y);ctx.lineTo(p.bottomLeftCorner.x,p.bottomLeftCorner.y);ctx.closePath();ctx.stroke();card.style.display='block';status.textContent='QR распознан: '+code.data;}else{card.style.display='none';}}
+requestAnimationFrame(scan);}
+</script></body></html>
